@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DPA & Contentieux des Affaires — Révision Master 2 CCA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f6f8;
+  --bg2: #eef0f4;
+  --bg3: #e8eaf0;
+  --surface: #ffffff;
+  --surface2: #f0f2f6;
+  --border: rgba(0,0,0,0.07);
+  --border2: rgba(0,0,0,0.13);
+  --text: #111318;
+  --text2: #4a5068;
+  --text3: #9199b0;
+  --accent: #2d5fe8;
+  --accent2: #5b3ed6;
+  --red: #d63030;
+  --red-bg: rgba(214,48,48,0.08);
+  --red-border: rgba(214,48,48,0.22);
+  --green: #1a9e62;
+  --green-bg: rgba(26,158,98,0.08);
+  --green-border: rgba(26,158,98,0.22);
+  --amber: #b87010;
+  --amber-bg: rgba(184,112,16,0.08);
+  --amber-border: rgba(184,112,16,0.22);
+  --blue: #2d5fe8;
+  --blue-bg: rgba(45,95,232,0.08);
+  --blue-border: rgba(45,95,232,0.22);
+  --purple: #5b3ed6;
+  --purple-bg: rgba(91,62,214,0.08);
+  --purple-border: rgba(91,62,214,0.22);
+  --teal: #0a9e8a;
+  --teal-bg: rgba(10,158,138,0.08);
+  --teal-border: rgba(10,158,138,0.22);
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --radius: 10px;
+  --radius-lg: 16px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── HEADER ─────────────────────────────────────────────────────────── */
+.header {
+  padding: 2.5rem 2rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%);
+  position: relative;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--purple), var(--teal));
+}
+.header-inner { max-width: 1100px; margin: 0 auto; }
+.header-meta {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.header h1 span { color: var(--accent); }
+.header-sub {
+  font-size: 14px;
+  color: var(--text2);
+  font-weight: 300;
+}
+
+/* ── LAYOUT ──────────────────────────────────────────────────────────── */
+.layout { display: flex; max-width: 1100px; margin: 0 auto; min-height: calc(100vh - 120px); }
+
+/* ── SIDEBAR NAV ─────────────────────────────────────────────────────── */
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  padding: 1.5rem 1rem;
+  border-right: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.nav-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text3);
+  padding: 0 8px;
+  margin-bottom: 6px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text2);
+  transition: all .15s;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 2px;
+}
+.nav-item:hover { background: var(--surface); color: var(--text); }
+.nav-item.active {
+  background: var(--blue-bg);
+  color: var(--accent);
+  font-weight: 500;
+  border: 1px solid var(--blue-border);
+}
+.nav-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+  opacity: .6;
+}
+.nav-item.active .nav-dot { opacity: 1; }
+
+/* ── MAIN ────────────────────────────────────────────────────────────── */
+.main { flex: 1; padding: 2rem 2rem 4rem; min-width: 0; }
+
+.section { display: none; animation: fadeIn .2s ease; }
+.section.visible { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.section-header { margin-bottom: 1.5rem; }
+.section-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.section-header p { font-size: 13px; color: var(--text2); }
+
+/* ── BADGE ───────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+.b-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+.b-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+.b-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+.b-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+.b-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
+.b-teal { background: var(--teal-bg); color: var(--teal); border: 1px solid var(--teal-border); }
+.b-gray { background: var(--surface); color: var(--text2); border: 1px solid var(--border2); }
+
+.infra-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--red-bg);
+  color: var(--red);
+  border: 1px solid var(--red-border);
+  margin: 2px 2px 2px 0;
+}
+.art-tag { font-size: 11px; color: var(--text3); font-style: italic; }
+
+/* ── CARDS ───────────────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 12px;
+  transition: border-color .2s;
+}
+.card:hover { border-color: var(--border2); }
+
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 12px; }
+
+.infra-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.1rem 1.25rem;
+  transition: all .2s;
+}
+.infra-card:hover { border-color: var(--border2); transform: translateY(-1px); }
+.infra-card h4 { font-size: 13px; font-weight: 500; color: var(--text); margin: 8px 0 6px; }
+.infra-card p { font-size: 12px; line-height: 1.65; color: var(--text2); }
+
+h3 { font-size: 14px; font-weight: 500; color: var(--text); margin: 1rem 0 .5rem; }
+p, li { font-size: 13px; line-height: 1.65; color: var(--text2); }
+li { margin-left: 1.2rem; margin-bottom: 4px; }
+b { color: var(--text); font-weight: 500; }
+
+/* ── ALERTS ──────────────────────────────────────────────────────────── */
+.warn {
+  background: var(--amber-bg);
+  border-left: 3px solid var(--amber);
+  padding: 8px 12px;
+  border-radius: 0 6px 6px 0;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--amber);
+  line-height: 1.6;
+}
+.ok {
+  background: var(--green-bg);
+  border-left: 3px solid var(--green);
+  padding: 8px 12px;
+  border-radius: 0 6px 6px 0;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--green);
+  line-height: 1.6;
+}
+.err {
+  background: var(--red-bg);
+  border-left: 3px solid var(--red);
+  padding: 8px 12px;
+  border-radius: 0 6px 6px 0;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--red);
+  line-height: 1.6;
+}
+
+/* ── TABLES ──────────────────────────────────────────────────────────── */
+.table-wrap { overflow-x: auto; margin: 8px 0; border-radius: var(--radius); border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th {
+  background: var(--surface2);
+  padding: 9px 12px;
+  text-align: left;
+  font-weight: 500;
+  font-size: 11px;
+  color: var(--text2);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text2);
+  vertical-align: top;
+  font-size: 12px;
+}
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: rgba(255,255,255,0.015); }
+
+.diff-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.diff-table th {
+  background: var(--blue-bg);
+  color: var(--accent);
+  padding: 9px 12px;
+  font-weight: 500;
+  text-align: center;
+  border: 1px solid var(--blue-border);
+}
+.diff-table td { padding: 8px 12px; border: 1px solid var(--border); text-align: center; vertical-align: top; }
+.diff-table tr td:first-child { text-align: left; font-weight: 500; background: var(--surface2); color: var(--text); }
+
+/* ── QCM ─────────────────────────────────────────────────────────────── */
+.qcm-q { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 10px; }
+.qcm-opts { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.qcm-opt {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text2);
+  background: var(--surface);
+  transition: all .15s;
+  user-select: none;
+}
+.qcm-opt:hover { background: var(--surface2); border-color: var(--border2); }
+.qcm-opt.selected { background: var(--blue-bg); border-color: var(--blue-border); color: var(--accent); }
+.qcm-opt.correct { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+.qcm-opt.wrong { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
+.qcm-opt.neutral-reveal { background: var(--surface2); border-color: var(--border); color: var(--text3); }
+.opt-letter {
+  width: 22px; height: 22px; flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 600;
+  transition: all .15s;
+}
+.qcm-opt.selected .opt-letter { background: var(--blue-bg); border-color: var(--accent); color: var(--accent); }
+.qcm-opt.correct .opt-letter { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+.qcm-opt.wrong .opt-letter { background: var(--red-bg); border-color: var(--red); color: var(--red); }
+
+.reveal-btn {
+  padding: 6px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border2);
+  background: var(--surface2);
+  color: var(--text2);
+  font-size: 12px;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all .15s;
+}
+.reveal-btn:hover { background: var(--surface); color: var(--text); }
+
+.score-wrap { margin-bottom: 1.5rem; }
+.score-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--text2); margin-bottom: 8px; }
+.score-num { font-weight: 500; color: var(--green); }
+.score-bar { height: 4px; background: var(--surface2); border-radius: 4px; overflow: hidden; }
+.score-fill { height: 100%; background: linear-gradient(90deg, var(--green), var(--teal)); border-radius: 4px; transition: width .4s ease; width: 0%; }
+
+/* ── FLASHCARDS ──────────────────────────────────────────────────────── */
+.flash-nav { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.flash-progress { flex: 1; }
+.flash-prog-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--text3); margin-bottom: 6px; }
+.flash-bar { height: 3px; background: var(--surface2); border-radius: 3px; }
+.flash-fill { height: 100%; background: var(--accent); border-radius: 3px; transition: width .3s; }
+
+.flash-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 180px;
+  cursor: pointer;
+  transition: border-color .2s, transform .2s;
+}
+.flash-card:hover { border-color: var(--border2); }
+.flash-front {
+  padding: 2.5rem 2rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.5;
+  border-bottom: 1px solid var(--border);
+  min-height: 120px;
+  display: flex; align-items: center; justify-content: center;
+}
+.flash-hint {
+  padding: 10px 14px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text3);
+  background: var(--bg2);
+  cursor: pointer;
+  transition: background .15s;
+}
+.flash-hint:hover { background: var(--surface2); color: var(--text2); }
+.flash-back {
+  display: none;
+  padding: 1.25rem 1.5rem;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text2);
+  border-top: 1px solid var(--border);
+  background: var(--bg2);
+}
+.flash-back.open { display: block; }
+.flash-actions { display: flex; gap: 8px; margin-top: 14px; }
+.nav-btn {
+  padding: 7px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border2);
+  background: var(--surface);
+  color: var(--text2);
+  font-size: 12px;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all .15s;
+}
+.nav-btn:hover:not(:disabled) { background: var(--surface2); color: var(--text); }
+.nav-btn:disabled { opacity: .3; cursor: default; }
+
+/* ── CAS PRATIQUES ───────────────────────────────────────────────────── */
+.cas-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 10px;
+  overflow: hidden;
+  transition: border-color .2s;
+}
+.cas-header {
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  transition: background .15s;
+}
+.cas-header:hover { background: var(--surface2); }
+.cas-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+.cas-chevron { font-size: 12px; color: var(--text3); flex-shrink: 0; margin-top: 2px; transition: transform .2s; }
+.cas-card.open .cas-chevron { transform: rotate(180deg); }
+.cas-body {
+  display: none;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg2);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text2);
+}
+.cas-card.open .cas-body { display: block; }
+
+/* ── ARRET ───────────────────────────────────────────────────────────── */
+.arret-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.arret-head {
+  background: var(--blue-bg);
+  border-bottom: 1px solid var(--blue-border);
+  padding: .75rem 1.25rem;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: .04em;
+}
+.arret-body { padding: 1.25rem 1.5rem; }
+
+/* ── RESPONSIVE ──────────────────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .sidebar { display: none; }
+  .layout { flex-direction: column; }
+  .main { padding: 1rem 1rem 3rem; }
+  .header { padding: 1.5rem 1rem 1rem; }
+  .mobile-nav {
+    display: flex;
+    overflow-x: auto;
+    gap: 6px;
+    padding: 10px 1rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg2);
+    -webkit-overflow-scrolling: touch;
+  }
+  .mobile-nav .nav-item { white-space: nowrap; flex-shrink: 0; }
+}
+@media (min-width: 701px) { .mobile-nav { display: none; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-meta">Master 2 CCA · ESP-UCAD · Dr. Th. A. Ndiogou · 2025-2026</div>
+    <h1>Droit Pénal des Affaires<br><span>&</span> Contentieux des Affaires</h1>
+    <p class="header-sub">Révision interactive complète — Semestre 1</p>
+  </div>
+</div>
+
+<!-- Mobile nav -->
+<div class="mobile-nav">
+  <button class="nav-item active" onclick="show('infra')"><span class="nav-dot"></span>Infractions</button>
+  <button class="nav-item" onclick="show('trilogie')"><span class="nav-dot"></span>Trilogie</button>
+  <button class="nav-item" onclick="show('societes')"><span class="nav-dot"></span>Sociétés</button>
+  <button class="nav-item" onclick="show('qcm')"><span class="nav-dot"></span>QCM</button>
+  <button class="nav-item" onclick="show('flash')"><span class="nav-dot"></span>Flashcards</button>
+  <button class="nav-item" onclick="show('cas')"><span class="nav-dot"></span>Cas DPA</button>
+  <button class="nav-item" onclick="show('arrets')"><span class="nav-dot"></span>Arrêts</button>
+</div>
+
+<div class="layout">
+  <nav class="sidebar">
+    <div class="nav-label" style="margin-bottom:12px">Navigation</div>
+    <button class="nav-item active" onclick="show('infra')"><span class="nav-dot"></span>Infractions clés</button>
+    <button class="nav-item" onclick="show('trilogie')"><span class="nav-dot"></span>Trilogie Vol/Escro/AC</button>
+    <button class="nav-item" onclick="show('societes')"><span class="nav-dot"></span>Infractions sociétés</button>
+    <button class="nav-item" onclick="show('qcm')"><span class="nav-dot"></span>QCM entraînement</button>
+    <button class="nav-item" onclick="show('flash')"><span class="nav-dot"></span>Flashcards</button>
+    <button class="nav-item" onclick="show('cas')"><span class="nav-dot"></span>Cas pratiques DPA</button>
+    <button class="nav-item" onclick="show('arrets')"><span class="nav-dot"></span>Arrêts & Contentieux</button>
+  </nav>
+
+  <main class="main">
+
+    <!-- ═══ INFRACTIONS CLÉS ══════════════════════════════════════════════ -->
+    <div id="infra" class="section visible">
+      <div class="section-header">
+        <div class="badge b-red">Fondamentaux</div>
+        <h2>Infractions du Droit Pénal des Affaires</h2>
+        <p>Les infractions à maîtriser absolument pour l'examen</p>
+      </div>
+      <div class="grid3">
+        <div class="infra-card">
+          <span class="infra-tag">VOL — Art. 364 CP</span>
+          <h4>Soustraction frauduleuse</h4>
+          <p><b>Élément matériel :</b> soustraction, chose d'autrui.<br><b>Élément moral :</b> 3 composantes — connaissance de la propriété d'autrui, du défaut de consentement, et intention de se comporter en maître.<br><b>Immunité familiale :</b> époux, ascendants/descendants, alliés (Art. 365 CP).</p>
+        </div>
+        <div class="infra-card">
+          <span class="infra-tag">ESCROQUERIE — Art. 379 CP</span>
+          <h4>Remise provoquée par ruse</h4>
+          <p><b>Moyens :</b> faux nom / fausse qualité / manœuvres frauduleuses.<br><b>Règle clé :</b> le simple mensonge écrit est INSUFFISANT — il faut des faits extérieurs.<br><b>Préjudice :</b> matériel OU moral.<br><b>Tentative :</b> punissable.</p>
+        </div>
+        <div class="infra-card">
+          <span class="infra-tag">ABUS DE CONFIANCE — Art. 383 CP</span>
+          <h4>Détournement après remise précaire</h4>
+          <p><b>Contrats (liste limitative) :</b> louage, dépôt, mandat, nantissement, prêt à usage, travail salarié.<br><b>Vente :</b> hors liste → pas d'abus de confiance.<br><b>Nature :</b> atteinte aux biens.</p>
+          <div class="warn">La tentative n'est PAS punissable.</div>
+        </div>
+        <div class="infra-card">
+          <span class="infra-tag">RECEL — Art. 430 CP</span>
+          <h4>Délit de conséquence</h4>
+          <p><b>Infraction d'origine :</b> crime ou délit uniquement (pas contravention).<br><b>Recel d'information :</b> possible si stockée dans un support matériel.<br><b>Non bis in idem :</b> l'auteur de l'infraction principale ne peut pas être poursuivi pour recel de sa propre chose.</p>
+        </div>
+        <div class="infra-card">
+          <span class="infra-tag">FAUX & USAGE DE FAUX — Art. 135 CP</span>
+          <h4>Atteinte à la confiance publique</h4>
+          <p><b>4 éléments cumulatifs :</b> altération de la vérité + écrit valant titre + intention coupable + préjudice possible (pas nécessairement réalisé).<br><b>Usage de faux :</b> infraction distincte — si on utilise son propre faux : deux infractions.</p>
+        </div>
+        <div class="infra-card">
+          <span class="infra-tag">ABS — Art. 891 AUSC</span>
+          <h4>Abus de biens sociaux</h4>
+          <p><b>Auteurs :</b> gérant SARL, administrateurs, PDG, DG adjoint — PAS les simples salariés.<br><b>Double dol :</b> dol général (mauvaise foi) + dol spécial (intérêt personnel).<br><b>Acte :</b> positif OU abstention (si usage des pouvoirs).</p>
+          <div class="warn">Exception : fait justificatif de l'intérêt de groupe (arrêt Rozenblum 1985).</div>
+        </div>
+        <div class="infra-card">
+          <span class="infra-tag">BLANCHIMENT — Loi 2024-08</span>
+          <h4>Réinjection dans l'économie légale</h4>
+          <p><b>Caractère autonome :</b> constitué même si l'auteur des crimes d'origine n'a pas été condamné.<br><b>Auto-blanchiment :</b> possible si concours à l'opération ET justification mensongère de l'origine des fonds.</p>
+        </div>
+        <div class="infra-card">
+          <span class="infra-tag">CORRUPTION — Art. 159 CP</span>
+          <h4>Passive & active</h4>
+          <p><b>Passive :</b> fonctionnaire sollicite/agrée un don pour accomplir un acte de sa fonction.<br><b>Active :</b> corrupteur offre/remet — même si l'offre n'est pas agréée (délit formel).<br><b>Trafic d'influence :</b> abuser d'une influence réelle ou supposée.</p>
+        </div>
+        <div class="infra-card">
+          <span class="infra-tag">BANQUEROUTE — AUPC/AP</span>
+          <h4>Simple & frauduleuse</h4>
+          <p><b>Condition préalable :</b> cessation des paiements.<br><b>Simple :</b> moyens ruineux, comptabilité irrégulière, défaut de déclaration dans 30 jours.<br><b>Frauduleuse :</b> détournement d'actif, augmentation frauduleuse du passif.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Fait justificatif — exercice des droits de la défense</h3>
+        <p>Admis en cas de poursuite du chef de <span class="infra-tag">VOL</span> et du chef d'<span class="infra-tag">ABUS DE CONFIANCE</span>. Non admis pour l'escroquerie.</p>
+        <div class="warn">Le fait justificatif de l'intérêt de groupe s'applique à l'ABS uniquement — pas à la banqueroute, pas au délit d'initié.</div>
+      </div>
+      <div class="card">
+        <h3>Délinquance en col blanc</h3>
+        <p>Expression dégagée par <b>Edwin Sutherland</b> (sociologue américain, 1939) — infractions commises par l'élite du monde des affaires, utilisant leurs connaissances professionnelles sans recours à la violence.</p>
+      </div>
+    </div>
+
+    <!-- ═══ TRILOGIE ══════════════════════════════════════════════════════ -->
+    <div id="trilogie" class="section">
+      <div class="section-header">
+        <div class="badge b-blue">Distinction fondamentale</div>
+        <h2>Trilogie : vol, escroquerie, abus de confiance</h2>
+        <p>La distinction la plus fréquemment testée à l'examen</p>
+      </div>
+      <div class="table-wrap">
+        <table class="diff-table">
+          <tr>
+            <th style="width:18%">Critère</th>
+            <th>VOL (Art. 364 CP)</th>
+            <th>ESCROQUERIE (Art. 379 CP)</th>
+            <th>ABUS DE CONFIANCE (Art. 383 CP)</th>
+          </tr>
+          <tr>
+            <td>Mode d'appropriation</td>
+            <td>Soustraction à l'insu du propriétaire</td>
+            <td>Remise provoquée par des manœuvres frauduleuses</td>
+            <td>Détournement d'une chose remise volontairement à titre précaire</td>
+          </tr>
+          <tr>
+            <td>Remise ?</td>
+            <td>Aucune remise</td>
+            <td>Remise volontaire mais viciée</td>
+            <td>Remise volontaire et légitime</td>
+          </tr>
+          <tr>
+            <td>Moment de la fraude</td>
+            <td>Au moment de la soustraction</td>
+            <td>Avant la remise (fraude → remise)</td>
+            <td>Après la remise (trahison de la confiance)</td>
+          </tr>
+          <tr>
+            <td>Contrats visés</td>
+            <td>Aucun</td>
+            <td>Aucun (manœuvres frauduleuses)</td>
+            <td>Liste limitative : louage, dépôt, mandat, nantissement, prêt à usage, travail</td>
+          </tr>
+          <tr>
+            <td>Tentative punissable ?</td>
+            <td>Oui</td>
+            <td>Oui (Art. 379 CP)</td>
+            <td>Non (Art. 383 ne la prévoit pas)</td>
+          </tr>
+          <tr>
+            <td>Immunité familiale ?</td>
+            <td>Oui (Art. 365 CP)</td>
+            <td>En débat (CS Sénégal 2008 : limitée au vol)</td>
+            <td>Oui (doctrine)</td>
+          </tr>
+          <tr>
+            <td>Préjudice requis ?</td>
+            <td>Non</td>
+            <td>Matériel OU moral</td>
+            <td>Conscience de causer un préjudice suffit</td>
+          </tr>
+          <tr>
+            <td>Sanction principale</td>
+            <td>Aggravé : travaux forcés 10–20 ans</td>
+            <td>1 à 5 ans + 100K à 1M FCFA</td>
+            <td>6 mois à 4 ans + 20K à 3M FCFA</td>
+          </tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Cas particulier — La vente</h3>
+        <p>La vente n'est PAS dans la liste limitative de l'Art. 383 CP. Un garagiste qui revend un véhicule confié ne commet pas d'abus de confiance au titre du contrat de vente. Mais s'il y a eu un <b>dépôt</b> du véhicule dans le garage, ce contrat de dépôt entre dans la liste → abus de confiance possible.</p>
+        <div class="ok">Point d'examen récurrent : toujours vérifier quel contrat est à la base de la remise.</div>
+      </div>
+      <div class="card">
+        <h3>Moyen mnémotechnique</h3>
+        <p><b>VOL :</b> il prend sans qu'on lui donne → <b>ESCROQUERIE :</b> il fait croire pour qu'on lui donne → <b>ABUS DE CONFIANCE :</b> on lui donne légitimement mais il détourne.</p>
+      </div>
+    </div>
+
+    <!-- ═══ SOCIETES ══════════════════════════════════════════════════════ -->
+    <div id="societes" class="section">
+      <div class="section-header">
+        <div class="badge b-purple">AUSC & Loi 2018-13</div>
+        <h2>Infractions liées à la vie des sociétés</h2>
+        <p>Constitution, fonctionnement, disparition</p>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <span class="badge b-teal">Constitution</span>
+          <h3>Infractions à la constitution</h3>
+          <ul>
+            <li><b>Simulation de souscriptions/versements</b> (Art. 887-3° et 4°) — agir « sciemment »</li>
+            <li><b>Publication de faits faux</b> (Art. 887) — pour provoquer des souscriptions</li>
+            <li><b>Certificat frauduleux de dépôt</b> (Art. 887-1° et 2°) — allégations fausses au notaire</li>
+            <li><b>Surévaluation des apports en nature</b> (Art. 887-4°) — « frauduleusement » (plus sévère que « sciemment »)</li>
+            <li><b>Émission irrégulière d'actions</b> (Art. 886) — pas d'intention requise, simple faute suffit</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge b-purple">Fonctionnement</span>
+          <h3>Infractions au fonctionnement</h3>
+          <ul>
+            <li><b>ABS</b> (Art. 891) — gérant/PDG/DG, usage contraire à l'intérêt social, double dol</li>
+            <li><b>Entrave à la participation</b> (Art. 891-3) — droit fondamental de l'actionnaire</li>
+            <li><b>Non-constatation de l'AG</b> (Art. 892) — ne pas établir le PV dans les formes requises</li>
+            <li><b>Dividendes fictifs</b> (Art. 889) — infraction consommée dès la décision de répartition</li>
+            <li><b>États financiers infidèles</b> (Art. 890) — double dol requis</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge b-amber">CAC</span>
+          <h3>Infractions des commissaires aux comptes</h3>
+          <ul>
+            <li><b>Informations mensongères</b> (Art. 899) — le silence peut constituer un mensonge « éloquent »</li>
+            <li><b>Non-révélation de faits délictueux</b> (Art. 899 + 716) — obligation légale de révéler au procureur ; révélation tardive réprimée</li>
+            <li><b>Obstacle au contrôle</b> (Art. 900) — peut être commis par « toute personne au service de la société »</li>
+          </ul>
+          <div class="warn">Le refus de certifier n'engage pas la responsabilité (pas de confirmation = pas d'infraction).</div>
+        </div>
+        <div class="card">
+          <span class="badge b-red">Disparition</span>
+          <h3>Banqueroute & infractions connexes</h3>
+          <ul>
+            <li><b>Banqueroute simple :</b> pas d'intention requise en principe</li>
+            <li><b>Banqueroute frauduleuse :</b> mauvaise foi requise</li>
+            <li><b>Infractions des tiers</b> (Art. 240) : recel des biens du débiteur, supposition de créances, interposition de personne</li>
+            <li><b>Perte de moitié du capital</b> (Art. 901) : omettre de convoquer l'AGE dans les 4 mois</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Auteurs de l'ABS — règle d'or</h3>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Qualité</th><th>Peut être auteur d'ABS ?</th><th>Base</th></tr>
+            <tr><td>Gérant SARL (de droit)</td><td style="color:var(--green)">Oui</td><td>Art. 891 AUSC</td></tr>
+            <tr><td>PDG / DG adjoint SA</td><td style="color:var(--green)">Oui</td><td>Art. 891 AUSC</td></tr>
+            <tr><td>Gérant de fait</td><td style="color:var(--green)">Oui (à prouver)</td><td>Jurisprudence</td></tr>
+            <tr><td>Directeur technique / DAF (salarié)</td><td style="color:var(--red)">Non (sauf gérance de fait établie)</td><td>CS Sénégal n°56/2013</td></tr>
+            <tr><td>Gérant SNC</td><td style="color:var(--amber)">Non (SNC ≠ SA/SARL) → abus de confiance</td><td>AUSC</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ QCM ═══════════════════════════════════════════════════════════ -->
+    <div id="qcm" class="section">
+      <div class="section-header">
+        <div class="badge b-green">Entraînement</div>
+        <h2>QCM — interactif</h2>
+        <p>Sélectionnez vos réponses puis cliquez sur "Voir la réponse"</p>
+      </div>
+      <div class="score-wrap">
+        <div class="score-meta">
+          <span id="qcm-count">0 / 10 répondus</span>
+          <span class="score-num" id="qcm-correct"></span>
+        </div>
+        <div class="score-bar"><div class="score-fill" id="score-fill"></div></div>
+      </div>
+      <div id="qcm-list"></div>
+    </div>
+
+    <!-- ═══ FLASHCARDS ════════════════════════════════════════════════════ -->
+    <div id="flash" class="section">
+      <div class="section-header">
+        <div class="badge b-teal">Mémorisation</div>
+        <h2>Flashcards</h2>
+        <p>Cliquez sur la carte pour révéler la réponse</p>
+      </div>
+      <div class="flash-nav">
+        <button class="nav-btn" id="flash-prev" onclick="flashNav(-1)" disabled>← Préc.</button>
+        <div class="flash-progress">
+          <div class="flash-prog-meta">
+            <span id="flash-pos">Carte 1 / 20</span>
+            <span id="flash-pct">5%</span>
+          </div>
+          <div class="flash-bar"><div class="flash-fill" id="flash-fill" style="width:5%"></div></div>
+        </div>
+        <button class="nav-btn" id="flash-next" onclick="flashNav(1)">Suiv. →</button>
+      </div>
+      <div class="flash-card" onclick="flipCard()">
+        <div class="flash-front" id="flash-front"></div>
+        <div class="flash-hint" id="flash-hint">Cliquer pour révéler ↓</div>
+        <div class="flash-back" id="flash-back"></div>
+      </div>
+    </div>
+
+    <!-- ═══ CAS PRATIQUES ════════════════════════════════════════════════ -->
+    <div id="cas" class="section">
+      <div class="section-header">
+        <div class="badge b-red">Exercice 02 — 2024-2025</div>
+        <h2>Cas pratiques DPA</h2>
+        <p>Cliquez sur un cas pour afficher la correction</p>
+      </div>
+      <div id="cas-list"></div>
+    </div>
+
+    <!-- ═══ ARRÊTS ════════════════════════════════════════════════════════ -->
+    <div id="arrets" class="section">
+      <div class="section-header">
+        <div class="badge b-gray">Jurisprudence</div>
+        <h2>Arrêts à commenter</h2>
+        <p>Méthode : problème juridique → solution → appréciation</p>
+      </div>
+      <div class="arret-card">
+        <div class="arret-head">CS Sénégal, n°51 du 5 mai 2021 — FBN Bank c. DRAME</div>
+        <div class="arret-body">
+          <h3>Problème juridique</h3>
+          <p>Deux questions : (1) La Cour suprême est-elle compétente ou doit-elle renvoyer à la CCJA-OHADA ? (2) Le tribunal de commerce peut-il connaître d'un litige où le défendeur n'est pas commerçant (acte mixte) ?</p>
+          <h3>Solution</h3>
+          <p><b>Sur la CCJA :</b> la CCJA n'est compétente que si l'affaire soulève des questions d'application des Actes uniformes. Ici, le tribunal s'est fondé exclusivement sur le droit national → pas de renvoi à la CCJA.</p>
+          <p style="margin-top:8px"><b>Sur le tribunal de commerce :</b> en matière d'acte mixte, la partie non-commerçante doit être assignée devant les tribunaux civils. DRAME n'est pas commerçant → compétence du TC écartée.</p>
+          <h3>Décision</h3>
+          <p>Cassation du jugement, renvoi devant le TGI de Dakar.</p>
+          <div class="ok">Décision bien fondée : protège le non-commerçant et délimite correctement les compétences CCJA / Cour nationale.</div>
+        </div>
+      </div>
+      <div class="arret-card">
+        <div class="arret-head">CS Sénégal, n°56 du 1er août 2013 — Affaire Apostrophe Sénégal (ABS)</div>
+        <div class="arret-body">
+          <h3>Problème juridique</h3>
+          <p>Un directeur technique et un DAF (salariés) d'une SARL peuvent-ils être condamnés pour ABS sans que leur qualité de gérant de droit ou de fait ne soit établie ?</p>
+          <h3>Solution</h3>
+          <p>Non. L'Art. 891 AUSC limite les poursuites pour ABS aux gérants (de droit ou de fait), administrateurs, PDG. La Cour d'appel a condamné des salariés sans établir leur qualité de gérant → cassation.</p>
+          <div class="ok">Décision correcte : principe de légalité des délits et des peines. La qualité de "directeur" ≠ gérant de fait — il faut établir une direction effective et indépendante.</div>
+          <h3 style="margin-top:1rem">Tableau — CCJA vs Cours nationales</h3>
+          <div class="table-wrap" style="margin-top:8px">
+            <table>
+              <tr><th>Critère</th><th>CCJA compétente</th><th>Cour nationale</th></tr>
+              <tr><td>Type d'affaire</td><td>Application d'un Acte uniforme OHADA</td><td>Droit national exclusivement</td></tr>
+              <tr><td>Matière pénale</td><td>Jamais (Art. 14 al. 3 Traité)</td><td>Toujours pour sanctions pénales</td></tr>
+              <tr><td>Voie de recours</td><td>Pourvoi en cassation CCJA</td><td>Cour suprême nationale</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('visible');
+  document.querySelectorAll('.nav-item').forEach(b => {
+    if (b.getAttribute('onclick') === "show('" + id + "')") b.classList.add('active');
+  });
+}
+
+// ── QCM ──────────────────────────────────────────────────────────────────────
+const QCM = [
+  { q: "Le recel d'information est possible :", opts: ["Si elle est contenue dans un support matériel", "N'est pas du tout possible", "Si c'est une image stockée dans un fichier sur ordinateur"], ans: [0, 2] },
+  { q: "L'infraction à l'origine d'un recel peut être :", opts: ["Une contravention", "Un crime ou un délit", "Un crime, un délit ou une contravention"], ans: [1] },
+  { q: "La falsification au titre du délit de faux :", opts: ["Doit avoir nécessairement causé un préjudice", "N'est pas concernée par l'existence d'un préjudice", "Doit être de nature à causer un préjudice"], ans: [2] },
+  { q: "Le fait justificatif des droits de la défense est admis pour :", opts: ["Le vol", "L'escroquerie", "L'abus de confiance"], ans: [0, 2] },
+  { q: "L'abus de confiance est :", opts: ["Une atteinte aux biens", "Une atteinte au capital social", "Une atteinte à la personne"], ans: [2] },
+  { q: "Le préjudice provoqué par le délit d'escroquerie :", opts: ["Est nécessairement matériel", "Est nécessairement moral", "Peut être matériel ou moral"], ans: [2] },
+  { q: "L'élément matériel du délit d'escroquerie peut reposer sur :", opts: ["Un détournement de bien", "Une soustraction de biens", "Des manœuvres frauduleuses"], ans: [2] },
+  { q: "La délinquance en col blanc a été conceptualisée par :", opts: ["Émile Durkheim", "Edwin Sutherland", "Alexis de Tocqueville"], ans: [1] },
+  { q: "L'acte d'ABS commis par usage des pouvoirs peut être :", opts: ["Nécessairement positif", "Une abstention uniquement", "Positif OU une abstention"], ans: [2] },
+  { q: "L'infraction de dividendes fictifs est consommée :", opts: ["Dès la distribution effective aux actionnaires", "Dès la décision de répartition par l'AG", "Uniquement si un préjudice est prouvé"], ans: [1] }
+];
+
+let qcmState = {};
+function buildQCM() {
+  const el = document.getElementById('qcm-list');
+  QCM.forEach((q, i) => {
+    const multi = q.ans.length > 1;
+    let html = `<div class="card" id="qblock${i}">
+      <div class="qcm-q">${i + 1}. ${q.q} ${multi ? '<span class="art-tag">(plusieurs réponses possibles)</span>' : ''}</div>
+      <div class="qcm-opts">`;
+    q.opts.forEach((o, j) => {
+      html += `<div class="qcm-opt" id="qopt${i}_${j}" onclick="selectOpt(${i},${j})">
+        <div class="opt-letter">${String.fromCharCode(97 + j)}</div>
+        <span>${o}</span></div>`;
+    });
+    html += `</div><button class="reveal-btn" onclick="revealQCM(${i})">Voir la réponse</button></div>`;
+    el.innerHTML += html;
+  });
+}
+function selectOpt(qi, oi) {
+  if (qcmState[qi] && qcmState[qi].revealed) return;
+  if (!qcmState[qi]) qcmState[qi] = { sel: [] };
+  const idx = qcmState[qi].sel.indexOf(oi);
+  const el = document.getElementById(`qopt${qi}_${oi}`);
+  if (idx === -1) { qcmState[qi].sel.push(oi); el.classList.add('selected'); }
+  else { qcmState[qi].sel.splice(idx, 1); el.classList.remove('selected'); }
+}
+function revealQCM(qi) {
+  const q = QCM[qi];
+  if (!qcmState[qi]) qcmState[qi] = { sel: [] };
+  qcmState[qi].revealed = true;
+  q.opts.forEach((_, j) => {
+    const el = document.getElementById(`qopt${qi}_${j}`);
+    el.classList.remove('selected');
+    if (q.ans.includes(j)) { el.classList.add('correct'); }
+    else if (qcmState[qi].sel.includes(j)) { el.classList.add('wrong'); }
+    else { el.classList.add('neutral-reveal'); }
+  });
+  updateScore();
+}
+function updateScore() {
+  let answered = 0, correct = 0;
+  QCM.forEach((q, i) => {
+    if (qcmState[i] && qcmState[i].revealed) {
+      answered++;
+      const allCorrect = q.ans.every(a => qcmState[i].sel.includes(a)) && qcmState[i].sel.every(s => q.ans.includes(s));
+      if (allCorrect) correct++;
+    }
+  });
+  document.getElementById('qcm-count').textContent = `${answered} / ${QCM.length} répondus`;
+  document.getElementById('qcm-correct').textContent = answered > 0 ? `${correct} correcte(s)` : '';
+  document.getElementById('score-fill').style.width = answered > 0 ? `${Math.round(correct / answered * 100)}%` : '0%';
+}
+
+// ── FLASHCARDS ───────────────────────────────────────────────────────────────
+const CARDS = [
+  { f: "Définition du vol (Art. 364 CP)", b: "Soustraction frauduleuse d'une chose qui ne vous appartient pas. Élément moral : 3 composantes — connaissance de la propriété d'autrui, du défaut de consentement, et intention de se comporter en maître (usus, fructus, abusus)." },
+  { f: "Liste limitative des contrats de l'abus de confiance", b: "Louage · Dépôt · Mandat · Nantissement · Prêt à usage (commodat) · Travail salarié ou non salarié. La vente N'EST PAS dans la liste → pas d'abus de confiance pour un contrat de vente." },
+  { f: "Différence escroquerie / abus de confiance", b: "Escroquerie : fraude AVANT la remise → remise provoquée par manœuvres. Abus de confiance : fraude APRÈS la remise → trahison de la confiance. Dans les deux cas la victime remet volontairement, mais le timing de la fraude diffère." },
+  { f: "Infraction d'origine du recel", b: "Crime ou délit UNIQUEMENT. La contravention est exclue. Le recel d'information n'est possible que si l'information est contenue dans un support matériel (fichier, image sur ordinateur, etc.)." },
+  { f: "4 éléments constitutifs du faux", b: "1. Altération de la vérité dans un écrit / 2. L'écrit doit valoir titre (portée juridique) / 3. Intention coupable (double conscience d'altérer + de causer un préjudice) / 4. Préjudice possible (pas nécessairement réalisé)." },
+  { f: "Auteurs habilités à commettre l'ABS (Art. 891 AUSC)", b: "Gérant de SARL, administrateurs, PDG, DG adjoint — de droit OU de fait. Pas les simples salariés, même s'ils ont le titre de 'directeur' (CS Sénégal n°56/2013)." },
+  { f: "Fait justificatif de l'intérêt de groupe (arrêt Rozenblum 1985)", b: "Conditions cumulatives : 1. Intérêt de groupe réellement en cause / 2. Contrepartie prévue / 3. Sacrifice non disproportionné par rapport aux possibilités financières. S'applique à l'ABS uniquement — pas à la banqueroute." },
+  { f: "Quand est consommée l'infraction de dividendes fictifs ?", b: "Dès la décision de répartition par l'assemblée générale, même avant toute distribution effective. La décision suffit, pas besoin d'un paiement effectif." },
+  { f: "Prescription de l'ABS — point de départ", b: "Reculé par la jurisprudence jusqu'au moment où le délit peut être constaté dans des conditions permettant l'exercice de l'action publique (présentation des comptes, découverte des faits par ceux habilités à agir)." },
+  { f: "Obligation de révélation du CAC (Art. 899 AUSC)", b: "Obligation légale de révéler au procureur tous les faits délictueux connus dans l'exercice de la mission. La révélation tardive est réprimée. Mobile indifférent. Le refus de certifier n'engage pas la responsabilité (pas de confirmation = pas d'infraction)." },
+  { f: "Banqueroute simple vs banqueroute frauduleuse", b: "Simple : moyens ruineux, comptabilité irrégulière, défaut de déclaration dans 30 jours — pas d'intention requise en principe. Frauduleuse : détournement d'actif, augmentation frauduleuse du passif, paiement préférentiel — mauvaise foi requise." },
+  { f: "Corruption passive vs trafic d'influence", b: "Corruption : le fonctionnaire est sollicité pour accomplir un acte de SA FONCTION. Trafic d'influence : la personne est sollicitée pour abuser de son INFLUENCE (réelle ou supposée) auprès d'une autorité publique." },
+  { f: "Émission irrégulière d'actions (Art. 886 AUSC)", b: "Émission sans immatriculation ou avec constitution irrégulière. PAS d'intention frauduleuse requise — simple faute matérielle (même négligence) suffit. Délit de fonction : fondateurs, dirigeants." },
+  { f: "Surévaluation des apports en nature (Art. 887-4° AUSC)", b: "Participation à l'évaluation excessive d'un apport en nature. Élément moral : « frauduleusement » — appréciation plus sévère que « sciemment ». La seule connaissance de la surévaluation peut suffire." },
+  { f: "Acte mixte — compétence juridictionnelle (CS Sénégal 2021)", b: "En matière d'acte mixte, la partie non-commerçante doit être assignée devant les tribunaux civils. Le tribunal de commerce ne peut pas se déclarer compétent si le défendeur n'est pas commerçant." },
+  { f: "Compétence CCJA vs Cour suprême nationale", b: "CCJA : uniquement si l'affaire soulève des questions d'application des Actes uniformes OHADA. Jamais en matière pénale (Art. 14 al. 3 Traité). Cour nationale : droit national exclusivement + toujours pour les sanctions pénales." },
+  { f: "Infraction des états financiers infidèles (Art. 890 AUSC)", b: "Double dol requis : dol général (mauvaise foi = 'sciemment') + dol spécial (dessein de dissimuler la véritable situation). L'infraction ne disparaît pas même si les associés connaissaient la réalité (protection des tiers)." },
+  { f: "Auto-blanchiment — est-il possible ?", b: "Oui. Si l'auteur des crimes d'origine a apporté un concours à une opération portant sur le produit de ces infractions ET a facilité la justification mensongère de leur origine (Loi 2024-08, caractère autonome de l'infraction)." },
+  { f: "Immunité familiale — champ d'application", b: "Art. 365 CP : couvre le vol entre époux (pas entre coépouses, ni pendant séparation), ascendants/descendants (filiation légale), alliés (pendant le mariage). CS Sénégal 2008 : limitée au vol uniquement, non à l'escroquerie." },
+  { f: "Obstacle au contrôle du CAC (Art. 900 AUSC)", b: "Peut être commis non seulement par les dirigeants mais aussi par 'toute personne au service de la société'. Élément moral : 'sciemment'. Cas type : refus de communiquer des documents malgré demande réitérée." }
+];
+
+let flashIdx = 0, flipped = false;
+function showFlash() {
+  const c = CARDS[flashIdx];
+  document.getElementById('flash-front').textContent = c.f;
+  document.getElementById('flash-back').textContent = c.b;
+  document.getElementById('flash-back').classList.remove('open');
+  document.getElementById('flash-hint').textContent = 'Cliquer pour révéler ↓';
+  document.getElementById('flash-pos').textContent = `Carte ${flashIdx + 1} / ${CARDS.length}`;
+  const pct = Math.round(((flashIdx + 1) / CARDS.length) * 100);
+  document.getElementById('flash-pct').textContent = pct + '%';
+  document.getElementById('flash-fill').style.width = pct + '%';
+  document.getElementById('flash-prev').disabled = flashIdx === 0;
+  document.getElementById('flash-next').disabled = flashIdx === CARDS.length - 1;
+  flipped = false;
+}
+function flipCard() {
+  flipped = !flipped;
+  document.getElementById('flash-back').classList.toggle('open', flipped);
+  document.getElementById('flash-hint').textContent = flipped ? 'Cliquer pour masquer ↑' : 'Cliquer pour révéler ↓';
+}
+function flashNav(dir) {
+  flashIdx = Math.max(0, Math.min(CARDS.length - 1, flashIdx + dir));
+  showFlash();
+}
+
+// ── CAS PRATIQUES ─────────────────────────────────────────────────────────────
+const CAS = [
+  { label: "Cas 1 — Traites de complaisance (Thierno, Amadou, comptable Ndiogou)", tags: ["ESCROQUERIE", "COMPLICITÉ D'ESCROQUERIE"], text: "Thierno : escroquerie — traites de complaisance tirées avec manœuvres frauduleuses pour obtenir des fonds. Comptable Ndiogou : complicité d'escroquerie — en inscrivant « lavage de carreaux » dans les comptes pour dissimuler les opérations." },
+  { label: "Cas 2 — Saliou / chèque sans provision (retrait de provision)", tags: ["RETRAIT DE PROVISION APRÈS ÉMISSION"], text: "L'étudiant a partiellement raison mais son raisonnement est incomplet. Au moment de l'émission (30 novembre), la provision existait (compte créditeur 3M, chèque 2,9M → provision bien constituée). C'est le retrait postérieur de 2,8M qui constitue un retrait de la provision après émission — infraction qui reste pénalement répréhensible." },
+  { label: "Cas 3 — Thierno a prêté 1M à Amadou (mensonge sur l'usage des fonds)", tags: ["RESPONSABILITÉ CIVILE UNIQUEMENT"], text: "Responsabilité pénale impossible. Le contrat de prêt d'argent n'est pas dans la liste limitative des contrats de l'abus de confiance (Art. 383 CP). Thierno ne peut engager que la responsabilité civile d'Amadou devant le tribunal civil sur la base de la faute contractuelle." },
+  { label: "Cas 4 — SARL CARSINE / SENLOC (20 véhicules vendus sans reverser le prix)", tags: ["ABUS DE CONFIANCE", "CO-AUTEUR (personne morale)"], text: "SENLOC : victime, peut demander réparation. Pathé DIOUF (gérant CARSINE) : abus de confiance — véhicules reçus en dépôt avec mandat de vendre et reverser le prix. Il a vendu sans reverser → détournement dans le cadre d'un dépôt (contrat visé par Art. 383). SARL CARSINE : peut être poursuivie comme co-auteure (personne morale)." },
+  { label: "Cas 5 — M. NDIAYE garagiste (double vente d'un véhicule)", tags: ["RECEL (BARRO)", "ABUS DE CONFIANCE (qualification correcte via dépôt)"], text: "Décision du TGI : relaxe correcte en droit — la vente n'est effectivement pas dans la liste limitative de l'Art. 383 CP. Mais il y a un contrat de dépôt (Kane avait laissé le véhicule dans le garage) → c'est ce dépôt qui ouvre la voie à l'abus de confiance, pas le contrat de vente. BARRO : peut être poursuivi pour recel s'il savait que le véhicule provenait d'une infraction (spécialiste de VO → bonne foi douteuse)." },
+  { label: "Cas 6 — Jules (délégué syndical) utilise les cotisations de la coopérative", tags: ["ABUS DE CONFIANCE (Jules)", "COMPLICITÉ (Lamine)"], text: "Jules : abus de confiance — il a reçu un mandat de gestion des cotisations et les détourne à des fins personnelles. Le mandat est l'un des contrats limitativement visés par l'Art. 383 CP. Lamine : risque de complicité car informé et ayant accepté de déjeuner aux frais des cotisations détournées." },
+  { label: "Cas 7 — M. Thiam / bijou 'cœur de Saly' / fausse déclaration d'agression", tags: ["FAUX + USAGE DE FAUX (Thiam)", "ESCROQUERIE À L'ASSURANCE", "COMPLICITÉ (M. Paul)"], text: "M. Thiam : faux + usage de faux — rédaction d'un faux compte-rendu d'agression + dépôt de plainte mensongère. Escroquerie à l'assurance — manœuvres frauduleuses pour obtenir une indemnisation. M. Paul : complicité de faux et d'escroquerie — il a donné son accord à la rédaction du faux." },
+  { label: "Cas 8 — Salarié poursuivi pour vol de documents pour se défendre", tags: ["FAIT JUSTIFICATIF — DROITS DE LA DÉFENSE"], text: "Le salarié peut invoquer le fait justificatif de l'exercice des droits de la défense. Ce fait justificatif est admis en matière de vol lorsque la soustraction est réalisée pour se défendre en justice contre son employeur. La poursuite du chef de vol devrait donc être écartée." },
+  { label: "Cas 9 — M. X / M. Y / M. Z (fausse pollution des sols pour forcer la vente)", tags: ["ESCROQUERIE (M. X)", "FAUX + USAGE DE FAUX + COMPLICITÉ (M. Z)"], text: "M. X : escroquerie — manœuvres frauduleuses orchestrées (fausse histoire de pollution, recours à l'agent Z) pour obtenir la vente du terrain à un prix avantageux. M. Z : faux + usage de faux — falsification du rapport de diagnostic + complicité d'escroquerie. Prescription : l'escroquerie est une infraction clandestine par nature → délai court à compter de la découverte." },
+  { label: "Cas 10 — Papis déclare sa voiture volée alors qu'il l'a déposée pour vente", tags: ["ESCROQUERIE (tentative)", "FAUSSE DÉCLARATION DE SINISTRE"], text: "Lamine a tort de rassurer Papis. L'absence d'indemnisation ne supprime pas l'infraction. Papis : escroquerie (tentative) ou fausse déclaration de sinistre — manœuvres frauduleuses constituées (dépôt de plainte mensongère, déclaration à l'assurance) même sans indemnisation effective. La tentative d'escroquerie est punissable." }
+];
+
+function buildCas() {
+  const el = document.getElementById('cas-list');
+  CAS.forEach((c, i) => {
+    const tags = c.tags.map(t => `<span class="infra-tag">${t}</span>`).join(' ');
+    const div = document.createElement('div');
+    div.className = 'cas-card';
+    div.id = `cas${i}`;
+    div.innerHTML = `<div class="cas-header" onclick="toggleCas(${i})">
+      <div>
+        <div class="cas-title">${c.label}</div>
+        <div>${tags}</div>
+      </div>
+      <div class="cas-chevron">▾</div>
+    </div>
+    <div class="cas-body"><p>${c.text}</p></div>`;
+    el.appendChild(div);
+  });
+}
+function toggleCas(i) {
+  document.getElementById(`cas${i}`).classList.toggle('open');
+}
+
+buildQCM();
+showFlash();
+buildCas();
+
+</script>
+</body>
+</html>
